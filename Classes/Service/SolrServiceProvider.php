@@ -1142,8 +1142,12 @@ class SolrServiceProvider implements ServiceProviderInterface
 
     private function escapeQueryTerms(array $fieldInfo, array $queryTerms): array
     {
-        // Security: Always escape query terms to prevent Solr injection
-        // The 'noescape' parameter has been removed for security reasons
+        // Honour »noescape« exactly like addHighlighting() does: such fields
+        // supply Solr syntax on purpose. Everything else stays escaped.
+        if (!empty($fieldInfo['noescape'])) {
+            return $queryTerms;
+        }
+
         foreach (array_keys($queryTerms) as $key) {
             $queryTerms[$key] = empty($fieldInfo['phrase'])
                 ? $this->query->getHelper()->escapeTerm($queryTerms[$key])
@@ -1175,9 +1179,14 @@ class SolrServiceProvider implements ServiceProviderInterface
             return (string)$alternates[$alternateKey];
         }
 
-        // Fall back to the first defined alternate when no key was given.
-        $first = array_key_first($alternates);
-        return $first !== null ? (string)$alternates[$first] : $fallback;
+        // Only use the first alternate when no alternate key was submitted at all.
+        if ($alternateKey === null) {
+            $first = array_key_first($alternates);
+            return $first !== null ? (string)$alternates[$first] : $fallback;
+        }
+
+        // An empty or unknown alternate key means »plain query«.
+        return $fallback;
     }
 
     private function getMagicFieldPrefix(): string
