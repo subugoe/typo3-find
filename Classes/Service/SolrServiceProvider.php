@@ -1106,14 +1106,10 @@ class SolrServiceProvider implements ServiceProviderInterface
         $queryTerms     = null;
         $queryAlternate = null;
 
-        if (is_array($queryArguments)
-            && array_key_exists('alternate', $queryArguments)
-            && array_key_exists('queryAlternate', $fieldInfo)
-        ) {
-            $queryAlternate = (string)$queryArguments['alternate'];
-            $queryTerms     = $queryArguments['term'] ?? null;
-        } else {
-            $queryTerms = $queryArguments;
+        if ( is_array($queryArguments) && array_key_exists('term', $queryArguments)
+            && array_key_exists('queryAlternate', $fieldInfo) ) {
+            $queryAlternate = (string)($queryArguments['alternate'] ?? '');
+            $queryTerms = $queryArguments['term'];
         }
 
         if ($queryTerms !== null && !is_array($queryTerms)) {
