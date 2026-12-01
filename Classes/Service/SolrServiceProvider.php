@@ -1097,9 +1097,11 @@ class SolrServiceProvider implements ServiceProviderInterface
      *
      * Returns a two-element array: [string[] $terms, ?string $alternateKey].
      *
-     * When query arguments are an associative array with an »alternate« key and
+     * When query arguments are an associative array with a »term« key and
      * the field defines »queryAlternate«, the alternate key is returned so that
      * the correct query format string can be selected in resolveQueryFormat().
+     * Any other shape (plain string, »fieldID => value« array) is used as the
+     * query terms directly.
      */
     private function extractQueryTerms(array $fieldInfo, mixed $queryArguments): array
     {
@@ -1110,6 +1112,10 @@ class SolrServiceProvider implements ServiceProviderInterface
             && array_key_exists('queryAlternate', $fieldInfo) ) {
             $queryAlternate = (string)($queryArguments['alternate'] ?? '');
             $queryTerms = $queryArguments['term'];
+        } else {
+            // Plain query arguments (e.g. ['default' => 'Gauss'] or a string):
+            // use them as query terms so the field's query format applies.
+            $queryTerms = $queryArguments;
         }
 
         if ($queryTerms !== null && !is_array($queryTerms)) {
