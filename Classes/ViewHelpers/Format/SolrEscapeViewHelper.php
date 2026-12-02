@@ -44,13 +44,27 @@ class SolrEscapeViewHelper extends AbstractViewHelper
     }
 
     #[\Override]
-    public function render(): string
+    public function render(): string|array
     {
         $string = $this->arguments['string'];
         $string ??= $this->renderChildren();
 
         $solariumHelper = new Helper();
+        $phrase         = (bool)$this->arguments['phrase'];
 
-        return $this->arguments['phrase'] ? $solariumHelper->escapePhrase($string) : $solariumHelper->escapeTerm($string);
+        // Extended search fields pass their arguments as arrays, e.g.
+        // »term«/»alternate« pairs (see Form/QueryError.html). Escape every
+        // scalar value in place and keep the structure.
+        if (is_array($string)) {
+            array_walk_recursive($string, static function (&$value) use ($solariumHelper, $phrase): void {
+                if (is_string($value) && $value !== '') {
+                    $value = $phrase ? $solariumHelper->escapePhrase($value) : $solariumHelper->escapeTerm($value);
+                }
+            });
+
+            return $string;
+        }
+
+        return $phrase ? $solariumHelper->escapePhrase($string) : $solariumHelper->escapeTerm($string);
     }
 }

@@ -1082,12 +1082,24 @@ class SolrServiceProvider implements ServiceProviderInterface
             return null;
         }
 
-        $queryTerms  = $this->escapeQueryTerms($fieldInfo, $queryTerms);
         $queryTerms  = $this->applyCustomEscaping($fieldInfo, $queryTerms);
 
         $queryFormat = $this->resolveQueryFormat($fieldInfo, $queryAlternate);
         $prefix      = $this->getMagicFieldPrefix();
-        $queryPart   = $prefix . vsprintf($queryFormat, $queryTerms);
+        $queryString = vsprintf($queryFormat, $queryTerms);
+
+        if (str_contains($prefix, '_query_:')) {
+            // Solr < 8: the whole nested query must be one quoted token after
+            // the »_query_:« magic field, otherwise the parser stops at the
+            // next »:« or group and the query fails. Per-term escaping would
+            // nest quotes and kill wildcards, so escape the filled-in query
+            // as a whole — quoting protects the delimiters while the nested
+            // parse still sees the user's syntax (wildcards, fields, ranges).
+            $queryPart = $prefix . $this->query->getHelper()->escapePhrase($queryString);
+        } else {
+            $queryTerms = $this->escapeQueryTerms($fieldInfo, $queryTerms);
+            $queryPart  = $prefix . vsprintf($queryFormat, $queryTerms);
+        }
 
         return ($queryPart !== '' && $queryPart !== '0') ? $queryPart : null;
     }
