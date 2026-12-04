@@ -983,6 +983,19 @@ can be found under the component-key `find` in the TYPO3 log, i.e.:
 
 `06 Jun 2016 06:36:06 +0000 [ERROR] request="e2737b83ada7d" component="find": Solr Exception (Timeout?)`
 
+### Solr debug information in the TYPO3 Admin Panel
+
+When a backend user is logged in and opens the Admin Panel in the frontend,
+the »Solr« module shows:
+
+- the active connection (host, port, path, core, timeout)
+- every Solr request of the current page request with its query, filter
+  queries, parameters, result count and timings (total and Solr `QTime`)
+
+The extension adds `config.admPanel = 1` to its TypoScript and enables the
+module for backend users in `Configuration/user.tsconfig`. Up to 50 requests
+per page request are kept. No information is shown to anonymous visitors.
+
 ## Routing / Pretty URLs
 
 By default, the plugin’s URLs use query parameters like
