@@ -1206,7 +1206,7 @@ class SolrServiceProvider implements ServiceProviderInterface
     private function getMagicFieldPrefix(): string
     {
         $prefix        = '';
-        $luceneVersion = (int)($this->settings['luceneMatchVersionNumber'] ?? 8);
+        $luceneVersion = (int)($this->settings['luceneMatchVersionNumber'] ?? 0);
 
         if ($luceneVersion < 8) {
             $prefix = '_query_:';
