@@ -9,39 +9,6 @@
 			<trans-unit id="ce.description" xml:space="preserve">
 				<source>A frontend for Solr indexes.</source>
 			</trans-unit>
-			<trans-unit id="adminpanel.module.label" xml:space="preserve">
-				<source>Solr</source>
-			</trans-unit>
-			<trans-unit id="adminpanel.configuration" xml:space="preserve">
-				<source>Solr configuration</source>
-			</trans-unit>
-			<trans-unit id="adminpanel.connection" xml:space="preserve">
-				<source>Connection</source>
-			</trans-unit>
-			<trans-unit id="adminpanel.endpoint" xml:space="preserve">
-				<source>Endpoint</source>
-			</trans-unit>
-			<trans-unit id="adminpanel.timeout" xml:space="preserve">
-				<source>Timeout</source>
-			</trans-unit>
-			<trans-unit id="adminpanel.queries" xml:space="preserve">
-				<source>Queries</source>
-			</trans-unit>
-			<trans-unit id="adminpanel.query" xml:space="preserve">
-				<source>Query</source>
-			</trans-unit>
-			<trans-unit id="adminpanel.filters" xml:space="preserve">
-				<source>Filter queries</source>
-			</trans-unit>
-			<trans-unit id="adminpanel.numFound" xml:space="preserve">
-				<source>Results found</source>
-			</trans-unit>
-			<trans-unit id="adminpanel.parameters" xml:space="preserve">
-				<source>Parameters</source>
-			</trans-unit>
-			<trans-unit id="adminpanel.noQueries" xml:space="preserve">
-				<source>No Solr queries were executed during this request.</source>
-			</trans-unit>
 		</body>
 	</file>
 </xliff>

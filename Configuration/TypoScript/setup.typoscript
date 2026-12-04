@@ -1,6 +1,3 @@
-# Needed by the admin panel renderer to include the panel in the frontend output.
-config.admPanel = 1
-
 plugin.tx_find {
     settings {
         # Uncomment / set the following to your actual luceneMatchVersion number to be found in solrconfig.xml) if you are using a Solr version >= 8

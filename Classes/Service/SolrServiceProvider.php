@@ -85,7 +85,6 @@ class SolrServiceProvider implements ServiceProviderInterface
     public function __construct(
         private readonly LoggerInterface $logger,
         private readonly EventDispatcherInterface $eventDispatcher,
-        private readonly SolrQueryCollector $queryCollector,
     ) {}
 
     public function setConnectionName(string $name): void
@@ -161,7 +160,6 @@ class SolrServiceProvider implements ServiceProviderInterface
         }
 
         $this->setConnection(new Client($adapter, $this->eventDispatcher, $connectionSettings));
-        $this->queryCollector->setConnection($this->connectionName, $connectionSettings['endpoint'][$this->connectionName]);
 
         // Verify the connection is reachable. Logs a warning on failure but does
         // not throw, so the rest of the page can still degrade gracefully.
