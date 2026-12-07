@@ -11,6 +11,50 @@
 				<source>A frontend for Solr indexes.</source>
 				<target>Ein frontend für Solr Indices.</target>
 			</trans-unit>
+			<trans-unit id="adminpanel.module.label" xml:space="preserve" approved="yes">
+				<source>Solr</source>
+				<target>Solr</target>
+			</trans-unit>
+			<trans-unit id="adminpanel.configuration" xml:space="preserve" approved="yes">
+				<source>Solr configuration</source>
+				<target>Solr-Konfiguration</target>
+			</trans-unit>
+			<trans-unit id="adminpanel.connection" xml:space="preserve" approved="yes">
+				<source>Connection</source>
+				<target>Verbindung</target>
+			</trans-unit>
+			<trans-unit id="adminpanel.endpoint" xml:space="preserve" approved="yes">
+				<source>Endpoint</source>
+				<target>Endpunkt</target>
+			</trans-unit>
+			<trans-unit id="adminpanel.timeout" xml:space="preserve" approved="yes">
+				<source>Timeout</source>
+				<target>Zeitüberschreitung</target>
+			</trans-unit>
+			<trans-unit id="adminpanel.queries" xml:space="preserve" approved="yes">
+				<source>Queries</source>
+				<target>Abfragen</target>
+			</trans-unit>
+			<trans-unit id="adminpanel.query" xml:space="preserve" approved="yes">
+				<source>Query</source>
+				<target>Abfrage</target>
+			</trans-unit>
+			<trans-unit id="adminpanel.filters" xml:space="preserve" approved="yes">
+				<source>Filter queries</source>
+				<target>Filterabfragen</target>
+			</trans-unit>
+			<trans-unit id="adminpanel.numFound" xml:space="preserve" approved="yes">
+				<source>Results found</source>
+				<target>Gefundene Ergebnisse</target>
+			</trans-unit>
+			<trans-unit id="adminpanel.parameters" xml:space="preserve" approved="yes">
+				<source>Parameters</source>
+				<target>Parameter</target>
+			</trans-unit>
+			<trans-unit id="adminpanel.noQueries" xml:space="preserve" approved="yes">
+				<source>No Solr queries were executed during this request.</source>
+				<target>Während dieser Anfrage wurden keine Solr-Abfragen ausgeführt.</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

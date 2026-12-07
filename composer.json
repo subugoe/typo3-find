@@ -39,7 +39,8 @@
     "typo3/cms-fluid-styled-content": "^13.4",
     "typo3/cms-install": "^13.4",
     "ext-libxml": "*",
-    "cuyz/valinor": "^2.5"
+    "cuyz/valinor": "^2.5",
+    "typo3/cms-adminpanel": "^13.4"
   },
   "require-dev": {
     "typo3/testing-framework": "^9.5.0",
