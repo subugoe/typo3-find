@@ -41,7 +41,7 @@ class NotViewHelper extends AbstractViewHelper
     public function initializeArguments(): void
     {
         parent::initializeArguments();
-        $this->registerArgument('condition', 'string|int|float|array', 'the condition to NOT', true);
+        $this->registerArgument('condition', 'string|int|float|array|boolean', 'the condition to NOT', true);
     }
 
     #[\Override]

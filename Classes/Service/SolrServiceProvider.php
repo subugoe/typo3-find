@@ -1088,6 +1088,15 @@ class SolrServiceProvider implements ServiceProviderInterface
 
         $queryFormat = $this->resolveQueryFormat($fieldInfo, $queryAlternate);
         $prefix      = $this->getMagicFieldPrefix();
+
+        // noescape fields carry Solr syntax on purpose; the {!edismax} local
+        // params switch re-parses the rest under edismax semantics and breaks
+        // fielded queries like id:foo-bar. defType=edismax is already set
+        // query-wide by addEDisMax(), so the prefix is not needed here.
+        if (!empty($fieldInfo['noescape'])) {
+            $prefix = str_replace('{!edismax}', '', $prefix);
+        }
+
         $queryString = vsprintf($queryFormat, $queryTerms);
 
         if (str_contains($prefix, '_query_:')) {
@@ -1122,8 +1131,8 @@ class SolrServiceProvider implements ServiceProviderInterface
         $queryTerms     = null;
         $queryAlternate = null;
 
-        if ( is_array($queryArguments) && array_key_exists('term', $queryArguments)
-            && array_key_exists('queryAlternate', $fieldInfo) ) {
+        if (is_array($queryArguments) && array_key_exists('term', $queryArguments)
+            && array_key_exists('queryAlternate', $fieldInfo)) {
             $queryAlternate = (string)($queryArguments['alternate'] ?? '');
             $queryTerms = $queryArguments['term'];
         } else {

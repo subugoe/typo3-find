@@ -4,11 +4,8 @@ declare(strict_types=1);
 
 namespace Subugoe\Find\Updates;
 
-use TYPO3\CMS\Install\Attribute\UpgradeWizard;
-use TYPO3\CMS\Install\Updates\AbstractListTypeToCTypeUpdate;
-
-#[UpgradeWizard('subugoeFindCTypeMigration')]
-final class SubugoeFindCTypeMigration extends AbstractListTypeToCTypeUpdate
+#[\TYPO3\CMS\Core\Attribute\UpgradeWizard('subugoeFindCTypeMigration')]
+final class SubugoeFindCTypeMigration extends \TYPO3\CMS\Core\Upgrades\AbstractListTypeToCTypeUpdate
 {
     public function getTitle(): string
     {

@@ -5,8 +5,7 @@ mod.wizards.newContentElement.wizardItems.plugins {
             title = LLL:EXT:find/Resources/Private/Language/locallang_be.xlf:ce.title
             description = LLL:EXT:find/Resources/Private/Language/locallang_be.xlf:ce.description
             tt_content_defValues {
-                CType = list
-                list_type = find_find
+                CType = find_find
             }
         }
     }

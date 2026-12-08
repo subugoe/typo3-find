@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 use Rector\Config\RectorConfig;
-use Rector\Set\ValueObject\SetList;
 use Ssch\TYPO3Rector\Set\Typo3LevelSetList;
 
 return RectorConfig::configure()
@@ -21,6 +20,5 @@ return RectorConfig::configure()
         __DIR__ . '/*.php',
     ])
     ->withSets([
-        SetList::PHP_84,
-        Typo3LevelSetList::UP_TO_TYPO3_13,
+        Typo3LevelSetList::UP_TO_TYPO3_14,
     ]);

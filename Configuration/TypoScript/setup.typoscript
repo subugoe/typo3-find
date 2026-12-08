@@ -252,7 +252,13 @@ module.tx_find.settings < plugin.tx_find.settings
 tx_find_page = PAGE
 tx_find_page {
     typeNum = 1369315139
-    10 < tt_content.list.20.find_find
+    # find v13 registers its plugin as a CType (tt_content.find_find),
+    # so render the plugin directly instead of the removed tt_content.list.20.
+    10 = EXTBASEPLUGIN
+    10 {
+        extensionName = Find
+        pluginName = Find
+    }
     config {
         disableAllHeaderCode = 1
         additionalHeaders.10 {

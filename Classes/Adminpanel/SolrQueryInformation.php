@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Subugoe\Find\Adminpanel;
 
+use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Subugoe\Find\Service\SolrQueryCollector;
 use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
@@ -29,11 +30,11 @@ class SolrQueryInformation extends AbstractSubModule implements DataProviderInte
     public function getLabel(): string
     {
         return $this->getLanguageService()->sL(
-            'LLL:EXT:find/Resources/Private/Language/locallang_be.xlf:adminpanel.queries'
+            'find.be:adminpanel.queries'
         );
     }
 
-    public function getDataToStore(ServerRequestInterface $request): ModuleData
+    public function getDataToStore(ServerRequestInterface $request, ResponseInterface $response): ModuleData
     {
         $queries = $this->queryCollector->getQueries();
 

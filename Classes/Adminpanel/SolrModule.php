@@ -24,7 +24,7 @@ class SolrModule extends AbstractModule implements ShortInfoProviderInterface
     public function getLabel(): string
     {
         return $this->getLanguageService()->sL(
-            'LLL:EXT:find/Resources/Private/Language/locallang_be.xlf:adminpanel.module.label'
+            'find.be:adminpanel.module.label'
         );
     }
 
