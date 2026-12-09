@@ -467,7 +467,7 @@ class SolrServiceProvider implements ServiceProviderInterface
             } else {
                 $queryForFacet = $facetSet->createFacetField($facetID);
                 $queryForFacet
-                    ->setField($facet['field'] ?: $facetID)
+                    ->setField(($facet['field'] ?? '') ?: $facetID)
                     ->setMinCount($facet['fetchMinimum'] ? (int)$facet['fetchMinimum'] : 1)
                     ->setLimit($facet['fetchMaximum'] ? (int)$facet['fetchMaximum'] : 100)
                     ->setSort($facet['sortOrder'] ?? 'count');

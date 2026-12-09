@@ -32,7 +32,7 @@
     "ext-json": "*",
     "ext-mbstring": "*",
     "ext-dom": "*",
-    "solarium/solarium": "^6.0",
+    "solarium/solarium": "^7.0.0",
     "typo3/cms-core": "^14.3",
     "typo3/cms-extbase": "^14.3",
     "typo3/cms-fluid": "^14.3",

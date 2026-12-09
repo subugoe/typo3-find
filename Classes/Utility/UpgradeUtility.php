@@ -14,6 +14,13 @@ class UpgradeUtility
             $connectionSettings['core'] = str_replace('/solr/', '', $connectionSettings['path']);
             $connectionSettings['core'] = str_replace('/', '', $connectionSettings['core']);
             $connectionSettings['path'] = '/';
+        } elseif (empty($connectionSettings['core'])) {
+            // Solarium 7 needs an explicit core: take the last path segment as core.
+            $segments = array_filter(explode('/', trim((string)$connectionSettings['path'], '/')));
+            if ($segments !== []) {
+                $connectionSettings['core'] = (string)array_pop($segments);
+                $connectionSettings['path'] = '/' . implode('/', $segments) . '/';
+            }
         }
 
         return $connectionSettings;
