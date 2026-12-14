@@ -76,12 +76,6 @@ class SolrServiceProvider implements ServiceProviderInterface
 
     private const int QUERY_CACHE_TRIM_SIZE = 25;
 
-    /**
-     * Whether the Solr connection has been verified as reachable.
-     * Avoids redundant ping calls within the same request.
-     */
-    private bool $connectionVerified = false;
-
     public function __construct(
         private readonly LoggerInterface $logger,
         private readonly EventDispatcherInterface $eventDispatcher,
@@ -114,8 +108,8 @@ class SolrServiceProvider implements ServiceProviderInterface
     /**
      * Establishes the Solarium client connection using configured settings.
      *
-     * Does NOT throw if Solr is unreachable — a warning is logged instead,
-     * so that the rest of the page can still render (e.g. with an error message).
+     * No request is issued here; an unreachable Solr surfaces as an exception
+     * when the actual query is executed, where it is caught and logged.
      *
      * @throws \RuntimeException if connection settings are missing or incomplete.
      */
@@ -160,12 +154,6 @@ class SolrServiceProvider implements ServiceProviderInterface
         }
 
         $this->setConnection(new Client($adapter, $this->eventDispatcher, $connectionSettings));
-
-        // Verify the connection is reachable. Logs a warning on failure but does
-        // not throw, so the rest of the page can still degrade gracefully.
-        if (!$this->connectionVerified) {
-            $this->verifyConnection();
-        }
     }
 
     public function getConfiguration(): array
@@ -1341,23 +1329,6 @@ class SolrServiceProvider implements ServiceProviderInterface
 
         ksort($arguments);
         return md5((string)json_encode($arguments));
-    }
-
-    /**
-     * Pings Solr once to verify the connection is reachable.
-     */
-    private function verifyConnection(): void
-    {
-        try {
-            $ping = $this->connection->createPing();
-            $this->connection->ping($ping);
-            $this->connectionVerified = true;
-        } catch (HttpException $httpException) {
-            $this->logger->warning(
-                'Solr connection test failed. Search functionality will be unavailable.',
-                ['exception' => LoggerUtility::exceptionToArray($httpException)]
-            );
-        }
     }
 
     public function search(mixed $query): array
